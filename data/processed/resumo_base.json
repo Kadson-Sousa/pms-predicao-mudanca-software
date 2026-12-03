@@ -1,0 +1,388 @@
+{
+  "parametros": {
+    "obs_dias": 180,
+    "rotulo_dias": 90,
+    "passo_dias": 30
+  },
+  "data_inicio_historico": "2011-02-13 18:53:25",
+  "data_fim_historico": "2026-10-26 17:14:41",
+  "primeira_data_referencia": "2011-08-12",
+  "ultima_data_referencia": "2026-07-24",
+  "datas_de_referencia": 183,
+  "amostras": 3000,
+  "arquivos": 23,
+  "positivos": 1300,
+  "taxa_positivos": 0.4333,
+  "descartes": {
+    "removidos_na_janela_do_rotulo": 24,
+    "sem_metricas": 0
+  },
+  "auditoria_arquivos": {
+    "arquivos_com_eventos": 34,
+    "arquivos_com_amostras_validas": 23,
+    "arquivos_sem_amostras_validas": [
+      {
+        "arquivo": "requests/__about__.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/_config.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/core.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/hooks/__init__.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/args.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/post_request.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/pre_request.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/response.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/monkeys.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/patches.py",
+        "datas_referencia_enquanto_existia": 1,
+        "amostras_descartadas_por_remocao": 1,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/settings.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      }
+    ],
+    "detalhes_por_arquivo": [
+      {
+        "arquivo": "requests/__about__.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/__init__.py",
+        "datas_referencia_enquanto_existia": 183,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 183,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/__version__.py",
+        "datas_referencia_enquanto_existia": 112,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 112,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/_config.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/_internal_utils.py",
+        "datas_referencia_enquanto_existia": 120,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 120,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/_oauth.py",
+        "datas_referencia_enquanto_existia": 5,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 2,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/_types.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 3,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/adapters.py",
+        "datas_referencia_enquanto_existia": 166,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 166,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/api.py",
+        "datas_referencia_enquanto_existia": 183,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 183,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/async.py",
+        "datas_referencia_enquanto_existia": 16,
+        "amostras_descartadas_por_remocao": 5,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 11,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/auth.py",
+        "datas_referencia_enquanto_existia": 180,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 180,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/certs.py",
+        "datas_referencia_enquanto_existia": 172,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 172,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/compat.py",
+        "datas_referencia_enquanto_existia": 177,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 177,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/cookies.py",
+        "datas_referencia_enquanto_existia": 174,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 174,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/core.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/defaults.py",
+        "datas_referencia_enquanto_existia": 14,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 11,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/exceptions.py",
+        "datas_referencia_enquanto_existia": 183,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 183,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/help.py",
+        "datas_referencia_enquanto_existia": 114,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 114,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/hooks.py",
+        "datas_referencia_enquanto_existia": 182,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 182,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/hooks/__init__.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/args.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/post_request.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/pre_request.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/hooks/response.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/models.py",
+        "datas_referencia_enquanto_existia": 183,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 183,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/monkeys.py",
+        "datas_referencia_enquanto_existia": 3,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/packages.py",
+        "datas_referencia_enquanto_existia": 112,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 112,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/patches.py",
+        "datas_referencia_enquanto_existia": 1,
+        "amostras_descartadas_por_remocao": 1,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "todas_as_amostras_descartadas_por_remocao"
+      },
+      {
+        "arquivo": "requests/safe_mode.py",
+        "datas_referencia_enquanto_existia": 6,
+        "amostras_descartadas_por_remocao": 3,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 3,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/sessions.py",
+        "datas_referencia_enquanto_existia": 182,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 182,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/settings.py",
+        "datas_referencia_enquanto_existia": 0,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 0,
+        "motivo_sem_amostra": "nao_existia_em_data_de_referencia"
+      },
+      {
+        "arquivo": "requests/status_codes.py",
+        "datas_referencia_enquanto_existia": 182,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 182,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/structures.py",
+        "datas_referencia_enquanto_existia": 183,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 183,
+        "motivo_sem_amostra": null
+      },
+      {
+        "arquivo": "requests/utils.py",
+        "datas_referencia_enquanto_existia": 182,
+        "amostras_descartadas_por_remocao": 0,
+        "amostras_descartadas_por_metricas_ausentes": 0,
+        "amostras_validas": 182,
+        "motivo_sem_amostra": null
+      }
+    ]
+  }
+}

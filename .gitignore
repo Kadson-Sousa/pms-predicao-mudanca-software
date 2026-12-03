@@ -1,0 +1,11 @@
+# Ambiente virtual e caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+
+# Clone do repositório analisado (é baixado pelo pipeline)
+data/raw/requests/

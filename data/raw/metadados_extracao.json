@@ -1,0 +1,10 @@
+{
+  "repositorio": "https://github.com/psf/requests.git",
+  "head": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+  "total_commits_repositorio": 6496,
+  "primeiro_commit": "2011-02-13T13:41:18-05:00",
+  "ultimo_commit": "2026-10-26T11:14:41-06:00",
+  "commits_com_py": 2824,
+  "eventos_extraidos": 2690,
+  "extraido_em": "2026-11-29T12:53:00.427816+00:00"
+}
