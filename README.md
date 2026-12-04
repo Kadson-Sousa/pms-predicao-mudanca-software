@@ -307,3 +307,61 @@ Resultados da execução com a base final do Módulo 1 (`saida_4a/resultados_val
 - O limiar de decisão foi mantido em 0,5. Um ajuste de limiar, se feito, ocorre na etapa 4B.
 - A busca de hiperparâmetros é enxuta (poucas combinações por modelo) por limitação de prazo.
 
+## Etapa 4B: treino final e binário
+
+Esta etapa parte do `saida_4a/champion.yaml` e gera o binário que será usado pela API (Módulo 3). Ela reproduz a mesma divisão de dados da etapa 4A e confere se as métricas de teste batem com as do relatório.
+
+### Como executar
+
+Execute a partir da pasta raiz `PMS_modulo1`, depois da etapa 4A:
+
+```bash
+python -m pip install -r requirements.txt
+python src/pipeline_modelos/train_final.py
+```
+
+A saída deve mostrar treino com 1.953 linhas, teste com 507 linhas e métricas idênticas às do relatório da 4A.
+
+### Entradas e saídas
+
+| Caminho | Conteúdo |
+|---|---|
+| `saida_4a/champion.yaml` | **Entrada.** Algoritmo, hiperparâmetros, limiar e colunas de entrada do campeão. |
+| `models/pms_modelo.joblib` | **Saída.** Pipeline completo (pré-processamento e modelo), lista de features, limiar e versão. |
+| `models/metricas_teste_final.json` | Métricas do campeão no teste, recalculadas. |
+| `docs/model_card.md` | Ficha do modelo: dados, contrato de entrada e saída, métricas e limitações. |
+
+### Contrato para a API (Módulo 3)
+
+Entrada: um registro com as 12 features abaixo, todas numéricas e não negativas. A coluna `arquivo` não é usada pelo modelo.
+
+`qtd_alteracoes_obs`, `qtd_alteracoes_30d`, `linhas_adicionadas_obs`, `linhas_removidas_obs`, `churn_obs`, `qtd_autores_obs`, `dias_desde_ultima_alteracao`, `idade_dias`, `qtd_alteracoes_total_ate_T`, `complexidade`, `nloc`, `token_count`
+
+Saída: probabilidade de alteração nos 90 dias seguintes e classe, com limiar 0,5.
+
+Exemplo de uso:
+
+```python
+import joblib
+import pandas as pd
+
+pacote = joblib.load("models/pms_modelo.joblib")
+modelo, features, limiar = pacote["pipeline"], pacote["features"], pacote["limiar"]
+
+entrada = pd.DataFrame([{
+    "qtd_alteracoes_obs": 13, "qtd_alteracoes_30d": 0,
+    "linhas_adicionadas_obs": 61, "linhas_removidas_obs": 57,
+    "churn_obs": 118, "qtd_autores_obs": 3,
+    "dias_desde_ultima_alteracao": 82, "idade_dias": 180,
+    "qtd_alteracoes_total_ate_T": 13, "complexidade": 0.0,
+    "nloc": 2.0, "token_count": 8.0,
+}])[features]
+
+probabilidade = modelo.predict_proba(entrada)[:, 1][0]
+classe = int(probabilidade >= limiar)
+print(f"probabilidade={probabilidade:.3f} classe={classe}")
+```
+
+### Pendências
+
+As decisões em aberto são o retreino com treino mais validação e o ajuste do limiar, que deve ser feito somente na validação.
