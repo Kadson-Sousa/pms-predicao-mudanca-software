@@ -1,8 +1,8 @@
 """Módulo 2 - Etapa 4B: treino final do campeão e exportação do binário.
 
 Entrada : saida_4a/champion.yaml (configuração escolhida na validação pela 4A)
-Saída   : models/pms_modelo.joblib            (pipeline completo + metadados)
-          models/metricas_teste_final.json    (métricas no teste, recalculadas)
+Saída   : saida_4b/pms_modelo.joblib          (pipeline completo + metadados)
+          saida_4b/metricas_teste_final.json  (métricas no teste, recalculadas)
 
 Regras:
   - A divisão treino/validação/teste é a MESMA da etapa 4A (70/15/15 por data,
@@ -34,7 +34,7 @@ from sklearn.preprocessing import FunctionTransformer, StandardScaler
 RAIZ = Path(__file__).resolve().parents[2]
 CAMINHO_BASE = RAIZ / "data" / "processed" / "base_pms_requests.csv"
 CAMINHO_YAML = RAIZ / "saida_4a" / "champion.yaml"
-PASTA_MODELOS = RAIZ / "models"
+PASTA_SAIDA = RAIZ / "saida_4b"
 VERSAO = "1.0.0"
 SEED = 42
 TOLERANCIA = 0.001  # com a mesma divisão, as métricas devem coincidir (arredondamento)
@@ -125,7 +125,7 @@ def main():
         marca = "" if diff <= TOLERANCIA else "  <- diferente"
         print(f"  {nome:10s} final={valor:.4f}  4A={ref:.4f}  dif={diff:.4f}{marca}")
 
-    PASTA_MODELOS.mkdir(parents=True, exist_ok=True)
+    PASTA_SAIDA.mkdir(parents=True, exist_ok=True)
     pacote = {
         "pipeline": pipeline,
         "features": colunas,
@@ -135,8 +135,8 @@ def main():
         "hiperparametros": config["hiperparametros"],
         "desbalanceamento": config["desbalanceamento"],
     }
-    joblib.dump(pacote, PASTA_MODELOS / "pms_modelo.joblib")
-    (PASTA_MODELOS / "metricas_teste_final.json").write_text(
+    joblib.dump(pacote, PASTA_SAIDA / "pms_modelo.joblib")
+    (PASTA_SAIDA / "metricas_teste_final.json").write_text(
         json.dumps({k: round(v, 4) for k, v in metricas.items()}, indent=2),
         encoding="utf-8",
     )
@@ -145,7 +145,7 @@ def main():
         print(f"\nAtenção: {divergencias} diferem do relatório do 4A. Investigar antes de entregar.")
     else:
         print("\nAs métricas batem com o relatório do 4A.")
-    print(f"Binário salvo em: {PASTA_MODELOS / 'pms_modelo.joblib'}")
+    print(f"Binário salvo em: {PASTA_SAIDA / 'pms_modelo.joblib'}")
 
 
 if __name__ == "__main__":

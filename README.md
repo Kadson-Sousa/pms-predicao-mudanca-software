@@ -317,7 +317,7 @@ Execute a partir da pasta raiz `PMS_modulo1`, depois da etapa 4A:
 
 ```bash
 python -m pip install -r requirements.txt
-python src/pipeline_modelos/train_final.py
+python src/pipeline_modelos/experimentos_final_4b.py
 ```
 
 A saída deve mostrar treino com 1.953 linhas, teste com 507 linhas e métricas idênticas às do relatório da 4A.
@@ -327,9 +327,9 @@ A saída deve mostrar treino com 1.953 linhas, teste com 507 linhas e métricas 
 | Caminho | Conteúdo |
 |---|---|
 | `saida_4a/champion.yaml` | **Entrada.** Algoritmo, hiperparâmetros, limiar e colunas de entrada do campeão. |
-| `models/pms_modelo.joblib` | **Saída.** Pipeline completo (pré-processamento e modelo), lista de features, limiar e versão. |
-| `models/metricas_teste_final.json` | Métricas do campeão no teste, recalculadas. |
-| `docs/model_card.md` | Ficha do modelo: dados, contrato de entrada e saída, métricas e limitações. |
+| `saida_4b/pms_modelo.joblib` | **Saída.** Pipeline completo (pré-processamento e modelo), lista de features, limiar e versão. |
+| `saida_4b/metricas_teste_final.json` | Métricas do campeão no teste, recalculadas. |
+| `saida_4b/model_card.md` | Ficha do modelo: dados, contrato de entrada e saída, métricas e limitações. |
 
 ### Contrato para a API (Módulo 3)
 
@@ -345,7 +345,7 @@ Exemplo de uso:
 import joblib
 import pandas as pd
 
-pacote = joblib.load("models/pms_modelo.joblib")
+pacote = joblib.load("saida_4b/pms_modelo.joblib")
 modelo, features, limiar = pacote["pipeline"], pacote["features"], pacote["limiar"]
 
 entrada = pd.DataFrame([{

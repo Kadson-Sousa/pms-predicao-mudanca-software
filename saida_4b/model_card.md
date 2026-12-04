@@ -4,7 +4,7 @@
 - **Tarefa:** para cada arquivo `.py` do pacote `requests` em uma data de referência T, prever se o arquivo sofrerá alteração real nos 90 dias seguintes.
 - **Algoritmo:** Regressão Logística (C = 0,1, `class_weight="balanced"`), com pré-processamento dentro do mesmo pipeline (imputação pela mediana, log1p e padronização).
 - **Limiar de decisão:** 0,5.
-- **Binário:** `models/pms_modelo.joblib`, com o pipeline completo, a lista ordenada das 12 features, o limiar, a versão e os hiperparâmetros.
+- **Binário:** `saida_4b/pms_modelo.joblib`, com o pipeline completo, a lista ordenada das 12 features, o limiar, a versão e os hiperparâmetros.
 
 ## Dados
 - Base: `data/processed/base_pms_requests.csv` (3.000 amostras de 23 arquivos, 43,3% de positivos).
