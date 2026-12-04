@@ -201,3 +201,109 @@ O clone Git em `data/raw/requests/` é reobtido pelo pipeline e fica fora do ver
 - A resolução de renomeações usa um caminho canônico para manter a identidade histórica. Como esse nome pode ser posterior à data `T`, o caminho é identificador e não deve ser incluído entre as features do modelo.
 - Diferenças de distribuição entre períodos podem reduzir a generalização do modelo para datas mais recentes.
 - A definição de alteração real considera qualquer evento que não seja `DELETE` nem renomeação pura. Por isso, 1 evento do tipo `UNKNOWN` (`requests/sessions.py`, 10/06/2017), sem linhas adicionadas ou removidas, é contado como alteração real. O efeito sobre a base é desprezível (1 em 2650 alterações reais), e o grupo manteve a regra para não alterar a execução já validada.
+
+
+---
+
+# Módulo 2: Pipeline de Modelos
+
+## Etapa 4A: experimentos e escolha do modelo campeão
+
+Esta etapa parte da base gerada pelo Módulo 1 (`data/processed/base_pms_requests.csv`), compara modelos candidatos com uma avaliação única e define o **modelo campeão**. O treino final e a exportação do binário são feitos na etapa 4B, a partir dos arquivos entregues aqui.
+
+### Como executar
+
+Execute a partir da pasta raiz `PMS`, depois de rodar o Módulo 1. Além das dependências do Módulo 1, esta etapa usa `scikit-learn` e `joblib` (adicionados ao `requirements.txt`).
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python src/pipeline_modelos/experimentos_4a.py
+```
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/pipeline_modelos/experimentos_4a.py
+```
+
+### Entradas e saídas
+
+| Caminho | Conteúdo |
+|---|---|
+| `data/processed/base_pms_requests.csv` | **Entrada.** Base do Módulo 1 (arquivo, data de referência, 12 features e rótulo). |
+| `saida_4a/resultados_validacao.csv` | Tabela comparativa das métricas de todos os modelos na validação. |
+| `saida_4a/champion.yaml` | Configuração do campeão (algoritmo, hiperparâmetros, desbalanceamento, limiar, colunas de entrada e métricas no teste). Entrada da etapa 4B. |
+| `saida_4a/preprocessador.joblib` | Pré-processamento ajustado somente nos dados de treino. |
+
+### Decisões metodológicas
+
+| Decisão | Critério aplicado | Justificativa |
+|---|---|---|
+| Variáveis de entrada | As 12 features do dicionário de dados. A coluna `arquivo` fica de fora | O caminho canônico resolve renomeações e pode ser posterior a `T`, então é identificador, não feature (ver Seção 9). |
+| Divisão dos dados | Treino (70%), validação (15%) e teste (15%), cortados por **data de referência** | Várias linhas compartilham o mesmo `T`; cortar por linha poderia colocar o mesmo `T` nos dois lados. |
+| Purga temporal | Remove do bloco anterior as amostras com `T` a menos de 90 dias do corte | O rótulo olha até `T + 90 dias`; sem a purga, o rótulo do treino invadiria a validação ou o teste. Segue a mesma lógica da `dividir_temporal` (Seção 6). |
+| Pré-processamento | Imputação pela mediana, `log1p` e padronização, ajustados **só no treino** | As features são contagens, dias e linhas, não negativas e muito assimétricas. Ajustar só no treino evita vazamento. |
+| Métrica principal | **PR-AUC** (área sob a curva precisão-recall) na validação | A classe positiva (arquivo alterado) não é majoritária e a acurácia engana. F1, precision, recall e ROC-AUC são reportados como apoio. |
+| Desbalanceamento | `class_weight="balanced"` nos modelos que aceitam | Compensa a diferença de frequência entre as classes sem alterar a base. |
+| Ajuste de hiperparâmetros | `RandomizedSearchCV` com validação cruzada temporal (janela expansiva por data e com purga), apenas no treino | Respeita a ordem do tempo e usa a mesma métrica da escolha do campeão. |
+| Escolha do campeão | Maior PR-AUC na **validação** | O teste não participa da escolha. |
+| Uso do teste | Uma única avaliação, somente do campeão | Evita otimismo por seleção de modelo. |
+
+### Modelos candidatos
+
+1. **Dummy** (prevê a frequência da classe): piso de comparação; qualquer modelo precisa superá-lo.
+2. **Regressão Logística**: baseline linear e interpretável.
+3. **Random Forest**: captura interações e não linearidades.
+4. **Gradient Boosting** (`HistGradientBoostingClassifier`): em geral o mais forte em dados tabulares.
+
+### Resultados
+
+Resultados da execução com a base final do Módulo 1 (`saida_4a/resultados_validacao.csv` e `saida_4a/champion.yaml`).
+
+**Divisão temporal**
+
+| Bloco | Amostras | Observação |
+|---|---|---|
+| Treino | 1.953 | Anterior ao corte de validação, com purga de 90 dias |
+| Validação | 432 | De 15/02/2022 até 90 dias antes do corte de teste |
+| Teste | 507 | A partir de 05/05/2024 |
+| Descartadas pela purga | 108 | Rótulo invadiria o bloco seguinte |
+
+**Taxa de positivos:** treino 51,8%, validação 30,3%, teste 24,1%.
+
+**Comparação dos modelos na validação** (ordenada por PR-AUC; fonte: `saida_4a/resultados_validacao.csv`)
+
+| Modelo | F1 | Precision | Recall | ROC-AUC | PR-AUC |
+|---|---|---|---|---|---|
+| Regressão Logística | 0,234 | 0,386 | 0,168 | 0,644 | **0,423** |
+| Gradient Boosting | 0,312 | 0,456 | 0,237 | 0,613 | 0,408 |
+| Random Forest | 0,307 | 0,308 | 0,305 | 0,508 | 0,345 |
+| Dummy (frequência da classe) | 0,465 | 0,303 | 1,000 | 0,500 | 0,303 |
+
+**Campeão:** Regressão Logística (`class_weight="balanced"`, limiar 0,5), escolhida por ter o maior PR-AUC na validação (0,423).
+
+**Métricas do campeão no teste (avaliado uma única vez):**
+
+| F1 | Precision | Recall | ROC-AUC | PR-AUC |
+|---|---|---|---|---|
+| 0,301 | 0,438 | 0,230 | 0,629 | 0,338 |
+
+### Análise dos resultados
+
+- **Como ler o PR-AUC.** O PR-AUC de um modelo sem poder preditivo é aproximadamente a taxa de positivos do bloco. Na validação o piso é 0,303 (o do dummy) e o campeão chegou a 0,423; no teste o piso é 0,241 e o campeão chegou a 0,338. O modelo ficou acima do acaso nos dois blocos, mas o ganho é moderado.
+- **Por que o dummy tem F1 alto.** Como a taxa de positivos no treino é 51,8%, o dummy prevê sempre "alterou" (recall de 1,0 e precision igual à taxa de positivos, 0,303) e obtém F1 de 0,465 na validação, sem aprender nada. O F1 com limiar 0,5 compara mal modelos nessa situação, por isso a escolha do campeão usa o PR-AUC, que não depende do limiar. O ROC-AUC de 0,500 do dummy confirma que ele não discrimina.
+- **Mudança de distribuição.** A taxa de positivos cai de 51,8% (treino) para 30,3% (validação) e 24,1% (teste). O modelo é treinado num período de manutenção mais intensa que o período em que é avaliado, o que limita a generalização e explica parte do desempenho modesto.
+- **Random Forest.** Com ROC-AUC de 0,508 na validação, ficou praticamente no nível do acaso, sugerindo sobreajuste ao período de treino, o que é coerente com a mudança de distribuição acima.
+- **Margem estreita na escolha.** A Regressão Logística (0,423) e o Gradient Boosting (0,408) têm PR-AUC próximos na validação; a escolha do campeão não é folgada. O modelo linear tem a vantagem de ser mais simples e interpretável.
+- **Recall baixo.** Na validação a Regressão Logística recupera só 16,8% dos arquivos alterados (precision de 38,6%), e no teste 23,0% (precision de 43,8%). Com limiar 0,5 o modelo é conservador; ajustar o limiar pode melhorar esse equilíbrio e é um ponto de trabalho da etapa 4B.
+
+### Limitações da etapa
+
+- Datas de referência consecutivas compartilham parte das janelas, então as amostras não são independentes; por isso o split é por data e com purga.
+- A base cobre poucos arquivos distintos (ver Seção 2). O modelo pode aprender o comportamento de arquivos específicos e generalizar pouco para outros arquivos ou projetos.
+- A taxa de positivos varia ao longo do tempo (Seção 7). Diferenças entre treino, validação e teste podem reduzir as métricas em datas mais recentes.
+- A taxa de positivos varia muito entre os blocos (51,8% no treino, 30,3% na validação e 24,1% no teste), e o desempenho do campeão no teste (PR-AUC 0,338) é inferior ao da validação (0,423).
+- O limiar de decisão foi mantido em 0,5. Um ajuste de limiar, se feito, ocorre na etapa 4B.
+- A busca de hiperparâmetros é enxuta (poucas combinações por modelo) por limitação de prazo.
+

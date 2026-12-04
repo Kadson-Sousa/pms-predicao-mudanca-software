@@ -1,0 +1,12 @@
+algoritmo: regressao_logistica
+hiperparametros:
+  C: 0.1
+desbalanceamento: class_weight=balanced
+limiar: 0.5
+colunas_entrada: ['qtd_alteracoes_obs', 'qtd_alteracoes_30d', 'linhas_adicionadas_obs', 'linhas_removidas_obs', 'churn_obs', 'qtd_autores_obs', 'dias_desde_ultima_alteracao', 'idade_dias', 'qtd_alteracoes_total_ate_T', 'complexidade', 'nloc', 'token_count']
+metricas_teste:
+  f1: 0.3011
+  precision: 0.4375
+  recall: 0.2295
+  roc_auc: 0.6289
+  pr_auc: 0.3375
