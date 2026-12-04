@@ -304,7 +304,7 @@ Resultados da execução com a base final do Módulo 1 (`saida_4a/resultados_val
 - A base cobre poucos arquivos distintos (ver Seção 2). O modelo pode aprender o comportamento de arquivos específicos e generalizar pouco para outros arquivos ou projetos.
 - A taxa de positivos varia ao longo do tempo (Seção 7). Diferenças entre treino, validação e teste podem reduzir as métricas em datas mais recentes.
 - A taxa de positivos varia muito entre os blocos (51,8% no treino, 30,3% na validação e 24,1% no teste), e o desempenho do campeão no teste (PR-AUC 0,338) é inferior ao da validação (0,423).
-- O limiar de decisão foi mantido em 0,5. Um ajuste de limiar, se feito, ocorre na etapa 4B.
+- O limiar de decisão da etapa 4A foi 0,5. A etapa 4B escolhe o limiar na validação (ver a seção 4B).
 - A busca de hiperparâmetros é enxuta (poucas combinações por modelo) por limitação de prazo.
 
 ## Etapa 4B: treino final e binário
@@ -320,7 +320,7 @@ python -m pip install -r requirements.txt
 python src/pipeline_modelos/experimentos_final_4b.py
 ```
 
-A saída deve mostrar treino com 1.953 linhas, teste com 507 linhas e métricas idênticas às do relatório da 4A.
+A saída deve mostrar treino com 1.953 linhas, validação com 432, teste com 507, o limiar escolhido e a confirmação de que as métricas com 0,5 batem com as da 4A.
 
 ### Entradas e saídas
 
@@ -328,7 +328,7 @@ A saída deve mostrar treino com 1.953 linhas, teste com 507 linhas e métricas 
 |---|---|
 | `saida_4a/champion.yaml` | **Entrada.** Algoritmo, hiperparâmetros, limiar e colunas de entrada do campeão. |
 | `saida_4b/pms_modelo.joblib` | **Saída.** Pipeline completo (pré-processamento e modelo), lista de features, limiar e versão. |
-| `saida_4b/metricas_teste_final.json` | Métricas do campeão no teste, recalculadas. |
+| `saida_4b/metricas_teste_final.json` | Métricas do campeão no teste, com o limiar 0,5 e com o limiar escolhido. |
 | `saida_4b/model_card.md` | Ficha do modelo: dados, contrato de entrada e saída, métricas e limitações. |
 
 ### Contrato para a API (Módulo 3)
@@ -337,7 +337,7 @@ Entrada: um registro com as 12 features abaixo, todas numéricas e não negativa
 
 `qtd_alteracoes_obs`, `qtd_alteracoes_30d`, `linhas_adicionadas_obs`, `linhas_removidas_obs`, `churn_obs`, `qtd_autores_obs`, `dias_desde_ultima_alteracao`, `idade_dias`, `qtd_alteracoes_total_ate_T`, `complexidade`, `nloc`, `token_count`
 
-Saída: probabilidade de alteração nos 90 dias seguintes e classe, com limiar 0,5.
+Saída: probabilidade de alteração nos 90 dias seguintes e classe, usando o limiar gravado no binário (`pacote["limiar"]`, atualmente 0,23).
 
 Exemplo de uso:
 
@@ -362,6 +362,12 @@ classe = int(probabilidade >= limiar)
 print(f"probabilidade={probabilidade:.3f} classe={classe}")
 ```
 
-### Pendências
+### Escolha do limiar
 
-As decisões em aberto são o retreino com treino mais validação e o ajuste do limiar, que deve ser feito somente na validação.
+O limiar não é fixado em 0,5. Ele é escolhido na validação (432 amostras), testando valores de 0,20 a 0,80 e selecionando o que maximiza o F1. O teste é avaliado depois, uma única vez. O resultado atual é limiar 0,23.
+
+No teste, o F1 com o limiar escolhido é 0,412, contra 0,301 com 0,5, mas ainda próximo do baseline que prevê "alterado" para todos (0,388). Os detalhes estão em `saida_4b/model_card.md`.
+
+### Trabalho futuro
+
+Retreinar com treino mais validação (2.385 amostras) está fora desta versão, porque exigiria outra forma de verificação. Ver `saida_4b/model_card.md`.

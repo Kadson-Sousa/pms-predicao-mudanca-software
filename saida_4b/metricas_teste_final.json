@@ -1,7 +1,19 @@
 {
-  "f1": 0.3011,
-  "precision": 0.4375,
-  "recall": 0.2295,
-  "roc_auc": 0.6289,
-  "pr_auc": 0.3375
+  "limiar_escolhido": 0.23,
+  "criterio_limiar": "maior F1 na validação (empate: mais próximo de 0,5)",
+  "f1_validacao_no_limiar_escolhido": 0.5345,
+  "teste_com_limiar_0_5": {
+    "f1": 0.3011,
+    "precision": 0.4375,
+    "recall": 0.2295,
+    "roc_auc": 0.6289,
+    "pr_auc": 0.3375
+  },
+  "teste_com_limiar_escolhido": {
+    "f1": 0.4123,
+    "precision": 0.33,
+    "recall": 0.5492,
+    "roc_auc": 0.6289,
+    "pr_auc": 0.3375
+  }
 }
