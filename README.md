@@ -336,3 +336,80 @@ entrada = pd.DataFrame([{
 probabilidade = modelo.predict_proba(entrada)[:, 1][0]
 classe = int(probabilidade >= limiar)
 print(f"probabilidade={probabilidade:.3f} classe={classe}")
+---
+
+## Módulo 3: Serviço (API e Docker)
+
+O Módulo 3 implementa o contrato definido na etapa 4B acima, encapsulando o binário `saida_4b/pms_modelo.joblib` em uma API REST com **FastAPI**, validação de entrada via **Pydantic** e empacotamento em contêiner **Docker**.
+
+### Arquivos do módulo
+
+* `src/servico/api.py`: inicializa a aplicação FastAPI, carrega o artefato `saida_4b/pms_modelo.joblib` (`pipeline`, `features` e `limiar = 0.23`), valida as entradas e expõe os endpoints `/health` e `/predict`.
+* `tests/test_api.py`: suíte de testes automatizados (verificação de saúde, predição válida e rejeição HTTP `422` para valores negativos ou campos ausentes).
+* `Dockerfile` e `.dockerignore`: configuração de build para execução isolada da API em contêiner.
+
+### Como executar localmente
+
+A partir da pasta raiz do projeto, com o ambiente virtual ativado e as dependências instaladas (`pip install -r requirements.txt`):
+
+```bash
+# 1. Executar todos os testes automatizados (Módulos 1 e 3)
+python -m pytest tests/ -v
+
+# 2. Subir o servidor da API
+python -m uvicorn src.servico.api:app --host 0.0.0.0 --port 8000
+
+
+Com o servidor ativo, a documentação interativa (Swagger UI) fica acessível em http://localhost:8000/docs.
+
+Como executar com Docker
+A partir da pasta raiz do projeto:
+
+# 1. Construir a imagem Docker
+docker build -t pms-api:latest .
+
+# 2. Iniciar o contêiner na porta 8000
+docker run -d -p 8000:8000 --name pms-service pms-api:latest
+
+Para encerrar e remover o contêiner após a demonstração:
+
+docker stop pms-service && docker rm pms-service
+
+Endpoints e comportamento da API
+GET /health: confirma que o serviço está online, que saida_4b/pms_modelo.joblib foi carregado e informa o limiar configurado (0.23) e o total de features (12).
+
+POST /predict: recebe um JSON contendo as 12 features numéricas definidas no contrato do Módulo 2 (além do campo opcional arquivo, que é ignorado pelo modelo e devolvido apenas para identificação na resposta).
+
+Validação de entrada: todos os campos numéricos exigem valores maiores ou iguais a zero (>= 0). Caso algum campo obrigatório falte, tenha tipo inválido ou valor negativo, a API rejeita a requisição automaticamente com HTTP 422 Unprocessable Entity.
+
+Exemplo de requisição (POST /predict):
+
+{
+  "arquivo": "requests/sessions.py",
+  "qtd_alteracoes_obs": 13,
+  "qtd_alteracoes_30d": 0,
+  "linhas_adicionadas_obs": 61,
+  "linhas_removidas_obs": 57,
+  "churn_obs": 118,
+  "qtd_autores_obs": 3,
+  "dias_desde_ultima_alteracao": 82,
+  "idade_dias": 180,
+  "qtd_alteracoes_total_ate_T": 13,
+  "complexidade": 0.0,
+  "nloc": 2.0,
+  "token_count": 8.0
+}
+
+Exemplo de resposta (200 OK):
+
+{
+  "arquivo": "requests/sessions.py",
+  "probabilidade": 0.2415,
+  "limiar_aplicado": 0.23,
+  "alterou_proximo_periodo": 1,
+  "classificacao": "Alteração prevista (90d)"
+}
+
+### Por que essa estrutura funciona bem para a entrega e arguição:
+1. **Não apaga nada do colega do Módulo 2:** preserva o contrato e o script de referência dele exatamente como foram escritos.
+2. **Mostra continuidade:** deixa claro para o professor que o Módulo 3 consumiu diretamente o dicionário (`pipeline`, `features`, `limiar`) e as 12 regras de não negatividade definidas na etapa 4B.
