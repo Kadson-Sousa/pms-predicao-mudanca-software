@@ -202,7 +202,7 @@ O clone Git em `data/raw/requests/` é reobtido pelo pipeline e fica fora do ver
 
 O Módulo 2 escolhe e treina o modelo que prevê, para cada arquivo, se ele será alterado nos 90 dias seguintes. Ele está dividido em duas etapas: a **4A** escolhe o campeão, e a **4B** gera o binário que será usado pela API.
 
-As duas etapas usam a mesma divisão de dados: 70% das datas para treino, 15% para validação e 15% para teste, com purga de 90 dias entre os blocos. Essa é a escolha da equipe para o Módulo 2.
+As duas etapas usam a mesma divisão de dados: 70% das datas para treino, 15% para validação e 15% para teste, com purga de 90 dias entre os blocos. 
 
 ## Etapa 4A: experimentos e escolha do campeão
 
