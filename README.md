@@ -404,7 +404,7 @@ Exemplo de resposta (200 OK):
 
 {
   "arquivo": "requests/sessions.py",
-  "probabilidade": 0.2415,
+  "probabilidade": 0.7466,
   "limiar_aplicado": 0.23,
   "alterou_proximo_periodo": 1,
   "classificacao": "Alteração prevista (90d)"
