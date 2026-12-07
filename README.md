@@ -20,9 +20,9 @@ Patrícia Freire Songo - 571421
 prever se o arquivo sofrerá uma alteração real nos 90 dias seguintes. As variáveis
 explicativas são calculadas usando somente informações disponíveis antes de `T`.
 
-## Módulo 1: Pipeline de Dados
+# Módulo 1: Pipeline de Dados
 
-### 1. Como executar
+## 1. Como executar
 
 Execute os comandos a partir da pasta raiz `PMS`.
 
