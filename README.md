@@ -1,5 +1,4 @@
 # PMS — Predição de Mudança de Software
-## Módulo 1: Pipeline de Dados
 
 Trabalho final de Engenharia de Sistemas Inteligentes (CK0444, UFC, 2026.2).
 
@@ -21,7 +20,9 @@ Patrícia Freire Songo - 571421
 prever se o arquivo sofrerá uma alteração real nos 90 dias seguintes. As variáveis
 explicativas são calculadas usando somente informações disponíveis antes de `T`.
 
-## 1. Como executar
+## Módulo 1: Pipeline de Dados
+
+### 1. Como executar
 
 Execute os comandos a partir da pasta raiz `PMS`.
 
