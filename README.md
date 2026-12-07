@@ -2,7 +2,7 @@
 
 Trabalho final de Engenharia de Sistemas Inteligentes (CK0444, UFC, 2026.2).
 
-##Equipe:
+## Equipe:
 
 Kadson Rodrigues de Sousa - 567988
 
