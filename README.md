@@ -15,12 +15,12 @@ Jorge Leão Salgado Neto - 542457
 Patrícia Freire Songo - 571421
 
 
+# Módulo 1: Pipeline de Dados
+
 **Problema:** para cada arquivo Python do pacote `requests` do repositório
 [`psf/requests`](https://github.com/psf/requests), em uma data de referência `T`,
 prever se o arquivo sofrerá uma alteração real nos 90 dias seguintes. As variáveis
 explicativas são calculadas usando somente informações disponíveis antes de `T`.
-
-# Módulo 1: Pipeline de Dados
 
 ## 1. Como executar
 
