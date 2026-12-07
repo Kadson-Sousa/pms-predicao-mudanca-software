@@ -2,6 +2,12 @@
 ## Módulo 1: Pipeline de Dados
 
 Trabalho final de Engenharia de Sistemas Inteligentes (CK0444, UFC, 2026.2).
+**Equipe:**
+Kadson Rodrigues de Sousa - 567988
+Francisco Irlisson Ferreira Dias - 581523
+Sandy Almir Bonfim - 566604
+Jorge Leão Salgado Neto - 542457
+Patrícia Freire Songo - 571421
 
 **Problema:** para cada arquivo Python do pacote `requests` do repositório
 [`psf/requests`](https://github.com/psf/requests), em uma data de referência `T`,
