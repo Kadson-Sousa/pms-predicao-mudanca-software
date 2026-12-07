@@ -354,50 +354,78 @@ print(f"probabilidade={probabilidade:.3f} classe={classe}")
 
 ## Módulo 3: Serviço (API e Docker)
 
-O Módulo 3 implementa o contrato definido na etapa 4B acima, encapsulando o binário `saida_4b/pms_modelo.joblib` em uma API REST com **FastAPI**, validação de entrada via **Pydantic** e empacotamento em contêiner **Docker**.
+O Módulo 3 encapsula o binário `saida_4b/pms_modelo.joblib` em uma API REST com **FastAPI**, valida as entradas com **Pydantic** e empacota o serviço em **Docker**.
 
 ### Arquivos do módulo
 
 * `src/servico/api.py`: inicializa a aplicação FastAPI, carrega o artefato `saida_4b/pms_modelo.joblib` (`pipeline`, `features` e `limiar = 0.23`), valida as entradas e expõe os endpoints `/health` e `/predict`.
-* `tests/test_api.py`: suíte de testes automatizados (verificação de saúde, predição válida e rejeição HTTP `422` para valores negativos ou campos ausentes).
+* `tests/test_api.py`: testes automatizados da API (saúde, predição válida e rejeição HTTP `422` para valores negativos ou campos ausentes).
 * `Dockerfile` e `.dockerignore`: configuração de build para execução isolada da API em contêiner.
 
-### Como executar localmente
+### Pré-requisitos
 
-A partir da pasta raiz do projeto, com o ambiente virtual ativado e as dependências instaladas (`pip install -r requirements.txt`):
+* Python 3.11 ou superior (testado com Python 3.12).
+* Dependências instaladas a partir de `requirements.txt`.
+* O arquivo `saida_4b/pms_modelo.joblib` presente na pasta do projeto. Ele é gerado pela etapa 4B e já está incluído na entrega.
+
+### Como rodar a API localmente
+
+A API carrega o modelo por caminho relativo (`saida_4b/pms_modelo.joblib`). Por isso, os comandos devem ser executados a partir da pasta raiz `PMS_modulo1`.
+
+Linux/macOS:
 
 ```bash
-# 1. Executar todos os testes automatizados (Módulos 1 e 3)
-python -m pytest tests/ -v
-
-# 2. Subir o servidor da API
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m uvicorn src.servico.api:app --host 0.0.0.0 --port 8000
+```
 
+Windows (PowerShell):
 
-Com o servidor ativo, a documentação interativa (Swagger UI) fica acessível em http://localhost:8000/docs.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn src.servico.api:app --host 0.0.0.0 --port 8000
+```
 
-Como executar com Docker
-A partir da pasta raiz do projeto:
+Quando o servidor estiver pronto, o terminal mostra a linha `Application startup complete`. A API fica disponível em `http://localhost:8000`. Para encerrar o servidor, pressione `Ctrl+C`.
 
-# 1. Construir a imagem Docker
-docker build -t pms-api:latest .
+Com o servidor ativo, a documentação interativa (Swagger UI) fica em `http://localhost:8000/docs`, onde também é possível testar os endpoints pelo navegador.
 
-# 2. Iniciar o contêiner na porta 8000
-docker run -d -p 8000:8000 --name pms-service pms-api:latest
+### Endpoints
 
-Para encerrar e remover o contêiner após a demonstração:
+* `GET /health`: confirma que o serviço está online e que o modelo foi carregado. Informa o limiar configurado (`0.23`) e o total de features (`12`).
+* `POST /predict`: recebe um JSON com as 12 features numéricas definidas no contrato da etapa 4B. O campo opcional `arquivo` é ignorado pelo modelo e apenas devolvido na resposta, para identificação.
 
-docker stop pms-service && docker rm pms-service
+Todos os campos numéricos exigem valores maiores ou iguais a zero. Se algum campo obrigatório faltar, tiver tipo inválido ou valor negativo, a API responde com HTTP `422 Unprocessable Entity`.
 
-Endpoints e comportamento da API
-GET /health: confirma que o serviço está online, que saida_4b/pms_modelo.joblib foi carregado e informa o limiar configurado (0.23) e o total de features (12).
+### Testando a API
 
-POST /predict: recebe um JSON contendo as 12 features numéricas definidas no contrato do Módulo 2 (além do campo opcional arquivo, que é ignorado pelo modelo e devolvido apenas para identificação na resposta).
+Testes automatizados, a partir da pasta raiz e com o ambiente virtual ativado:
 
-Validação de entrada: todos os campos numéricos exigem valores maiores ou iguais a zero (>= 0). Caso algum campo obrigatório falte, tenha tipo inválido ou valor negativo, a API rejeita a requisição automaticamente com HTTP 422 Unprocessable Entity.
+```bash
+python -m pytest tests/ -v
+```
 
-Exemplo de requisição (POST /predict):
+Verificação rápida com a API no ar, em outro terminal (Linux/macOS):
 
+```bash
+curl http://localhost:8000/health
+```
+
+Predição com o exemplo do contrato (Linux/macOS):
+
+```bash
+curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d '{"arquivo": "requests/sessions.py", "qtd_alteracoes_obs": 13, "qtd_alteracoes_30d": 0, "linhas_adicionadas_obs": 61, "linhas_removidas_obs": 57, "churn_obs": 118, "qtd_autores_obs": 3, "dias_desde_ultima_alteracao": 82, "idade_dias": 180, "qtd_alteracoes_total_ate_T": 13, "complexidade": 0.0, "nloc": 2.0, "token_count": 8.0}'
+```
+
+No Windows PowerShell, use `curl.exe` no lugar de `curl`, para evitar o alias do PowerShell.
+
+Exemplo de requisição:
+
+```json
 {
   "arquivo": "requests/sessions.py",
   "qtd_alteracoes_obs": 13,
@@ -413,9 +441,11 @@ Exemplo de requisição (POST /predict):
   "nloc": 2.0,
   "token_count": 8.0
 }
+```
 
 Exemplo de resposta (200 OK):
 
+```json
 {
   "arquivo": "requests/sessions.py",
   "probabilidade": 0.7466,
@@ -423,7 +453,27 @@ Exemplo de resposta (200 OK):
   "alterou_proximo_periodo": 1,
   "classificacao": "Alteração prevista (90d)"
 }
+```
 
-### Por que essa estrutura funciona bem para a entrega e arguição:
-1. **Não apaga nada do colega do Módulo 2:** preserva o contrato e o script de referência dele exatamente como foram escritos.
-2. **Mostra continuidade:** deixa claro para o professor que o Módulo 3 consumiu diretamente o dicionário (`pipeline`, `features`, `limiar`) e as 12 regras de não negatividade definidas na etapa 4B.
+A probabilidade pode variar em outras entradas. A classe é `1` quando a probabilidade é maior ou igual ao limiar `0.23`.
+
+### Como executar com Docker
+
+A partir da pasta raiz do projeto, com o Docker instalado e em execução:
+
+```bash
+# 1. Construir a imagem
+docker build -t pms-api:latest .
+
+# 2. Iniciar o contêiner na porta 8000
+docker run -d -p 8000:8000 --name pms-service pms-api:latest
+
+# 3. Verificar se o serviço está no ar
+curl http://localhost:8000/health
+```
+
+Para encerrar e remover o contêiner após a demonstração:
+
+```bash
+docker stop pms-service && docker rm pms-service
+```
