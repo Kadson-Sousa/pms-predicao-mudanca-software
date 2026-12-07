@@ -350,6 +350,7 @@ probabilidade = modelo.predict_proba(entrada)[:, 1][0]
 classe = int(probabilidade >= limiar)
 print(f"probabilidade={probabilidade:.3f} classe={classe}")
 ---
+```
 
 ## Módulo 3: Serviço (API e Docker)
 
